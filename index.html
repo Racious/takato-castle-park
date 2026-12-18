@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#17211f">
+  <meta name="description" content="從北口散步到櫻雲橋，繞行今天的高遠城址公園。切換幕末城郭與賞櫻景色，在實拍旁重訪同一處風景。">
+  <title>高遠城・七曲輪漫遊｜ChronoVista</title>
+  <link rel="icon" type="image/svg+xml" href="/takato-castle-park/sakura.svg">
+  <link rel="preload" href="/takato-castle-park/fonts/NotoSerifTC.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/takato-castle-park/fonts/NotoSansTC.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/takato-castle-park/assets/index-D1cwvdDn.js"></script>
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-CKJnC4Tc.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-core-DntK_zht.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-webgl-u9GXx29k.js">
+  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-_QucJ4Z7.css">
+</head>
+<body>
+  <main id="app" class="aerial">
+    <canvas id="view" tabindex="0" aria-label="高遠城鳥瞰。拖曳旋轉，滾輪縮放。按 E 入城，M 開啟地圖。"></canvas>
+    <div id="shade" class="hud" aria-hidden="true"></div>
+    <div class="hud" id="sky-labels" aria-label="從空中選擇入城地點"></div>
+    <header class="hud">
+      <div class="brand"><img src="/takato-castle-park/sakura.svg" alt="" width="38" height="38">ChronoVista</div>
+      <div class="compass" aria-hidden="true"><canvas id="dial"></canvas><i></i></div>
+      <div class="tools">
+        <button class="glass" id="bird" title="全城鳥瞰" aria-pressed="true"><i data-icon="view"></i><span>全城鳥瞰</span><kbd>B</kbd></button>
+        <button id="season" class="glass" aria-expanded="false" aria-controls="seasons" title="切換公園與舊城">
+          <i id="season-icon" data-icon="petals"></i><span id="season-name">舊城滿開</span><i data-icon="down"></i>
+        </button>
+        <button class="glass round" id="audio" title="開啟聲音" data-icon="mute" aria-pressed="false"></button>
+        <button class="glass round" id="expand" title="全螢幕" data-icon="expand"></button>
+        <button class="glass round" id="settings" title="操作與設定" data-icon="settings"></button>
+      </div>
+      <section id="seasons" class="popup" aria-label="復原年代與花季" hidden>
+        <button data-spring="park" aria-pressed="false"><i data-icon="tree"></i><span>現代賞櫻<small>2026 年春，高遠城址公園的園路與現存建築</small></span><i data-icon="check"></i></button>
+        <button data-spring="true" aria-pressed="true"><i data-icon="petals"></i><span>舊城滿開<small>幕末城郭與今日櫻祭同景，可登太鼓櫓</small></span><i data-icon="check"></i></button>
+        <button data-spring="false" aria-pressed="false"><i data-icon="leaf"></i><span>幕末推定<small>依舊城圖復原，報時鼓在搦手門樓上</small></span><i data-icon="check"></i></button>
+      </section>
+    </header>
+    <button id="zoom" class="glass hud" title="恢復原本視角" hidden><span id="zoom-factor"></span><i data-icon="close"></i></button>
+    <div class="reticle hud" aria-hidden="true"></div>
+    <div class="context hud">
+      <div id="notice" role="status"></div>
+      <button id="strike" class="glass" hidden><kbd>R</kbd><span id="strike-label"></span></button>
+      <button id="action" class="glass" hidden><kbd>E</kbd><span></span></button>
+    </div>
+    <section class="place hud" aria-label="目前位置">
+      <div class="kicker" id="district">信濃國<span></span>伊那郡</div>
+      <div class="heading"><h1 id="landmark">高遠城</h1><span class="seal" id="seal">滿開</span></div>
+      <div class="location"><i data-icon="pin"></i><span id="place-name">七曲輪全景</span>
+        <button id="photos" class="glass" aria-haspopup="dialog" aria-controls="compare" title="現地對照"><i data-icon="camera"></i><span>現地對照</span><kbd>P</kbd></button>
+      </div>
+      <div class="place-controls">
+        <button id="enter" class="ivory"><i data-icon="boot"></i><span>從櫻雲橋出發</span><i data-icon="arrow"></i></button>
+        <button id="tour" class="glass"><i data-icon="route"></i>漫遊導覽</button>
+        <button id="atlas-open" class="glass"><i data-icon="map"></i><span class="atlas-name">城郭圖</span></button>
+        <button id="learn" class="glass"><i data-icon="book"></i>史料解說<kbd>F</kbd></button>
+      </div>
+    </section>
+    <section id="sky-tools" class="hud" aria-label="鳥瞰操作">
+      <div class="fly-controls glass">
+        <button id="plus" data-icon="plus" title="拉近"></button>
+        <button id="minus" data-icon="minus" title="拉遠"></button>
+        <button id="home" data-icon="focus" title="重置鳥瞰"></button>
+      </div>
+      <button id="canopy" class="glass" aria-pressed="false" title="隱藏園內植栽"><i data-icon="tree"></i><span>看建築</span></button>
+      <button id="labels" class="glass" aria-pressed="true" title="顯示地名"><i data-icon="labels"></i>地名</button>
+    </section>
+    <div class="hud sky-hints"><span><i data-icon="mouse"></i>拖曳旋轉</span><span>滾輪縮放</span><span><kbd>W A S D</kbd>平移</span></div>
+    <section class="trip glass hud" id="trip" aria-label="導覽路線" hidden>
+      <div class="trip-row">
+        <div><small><span id="trip-count"></span><span id="remaining"></span></small><h2 id="trip-title"></h2></div>
+        <div class="trip-actions">
+          <button id="pause" title="暫停" data-icon="pause"></button>
+          <button id="next" title="下一站" data-icon="next"></button>
+          <button id="cancel" title="退出導覽" data-icon="close"></button>
+        </div>
+      </div>
+      <p id="trip-copy"></p>
+      <div class="trip-footer">
+        <button id="trip-learn">史料解說<i data-icon="book"></i></button>
+        <button id="trip-photos" aria-haspopup="dialog" aria-controls="compare"><i data-icon="camera"></i>現地對照</button>
+        <button id="arrive" title="直接抵達本站">直接抵達<i data-icon="arrow"></i></button>
+      </div>
+      <div class="track"><div id="progress"></div></div>
+    </section>
+    <div class="shortcuts hud">
+      <span><kbd>W A S D</kbd>移動</span>
+      <span><i data-icon="mouse"></i><b id="look-hint">拖曳環顧</b></span>
+      <span><kbd>E</kbd>互動</span>
+      <span class="hide-key"><kbd>H</kbd>隱藏介面</span>
+    </div>
+    <button id="mini" class="hud" title="開啟地圖" aria-controls="map">
+      <span class="map-rim"><canvas id="minimap" aria-label="目前位置"></canvas></span>
+      <span class="map-label"><kbd>M</kbd>地圖</span>
+    </button>
+    <div class="touch hud">
+      <div id="pad" aria-label="方向搖桿"><div id="knob"></div></div>
+      <button id="crouch" class="glass round" data-icon="crouch" title="蹲下" aria-pressed="false"></button>
+      <button id="hide" class="glass round" data-icon="eye" title="隱藏介面"></button>
+    </div>
+    <button id="restore" class="round glass" data-icon="eye" title="顯示介面" hidden></button>
+  </main>
+
+  <dialog id="compare" aria-labelledby="photo-name">
+    <button class="dismiss" data-icon="close" title="關閉現地對照"></button>
+    <div class="sheet photo-sheet">
+      <div class="photo-head">
+        <span class="photo-brand"><i data-icon="camera"></i>現地對照</span>
+        <div class="photo-select">
+          <h2 id="photo-name" aria-live="polite"></h2><i data-icon="down"></i>
+          <select id="photo-list" aria-label="選擇實景照片"></select>
+        </div>
+        <div class="photo-turn">
+          <button id="photo-prev" title="上一張" data-icon="arrow"></button>
+          <span id="photo-number"></span>
+          <button id="photo-next" title="下一張" data-icon="arrow"></button>
+        </div>
+      </div>
+      <section id="photo-lightbox" aria-label="實地照片與復原畫面">
+        <div id="photo-pair">
+          <div class="photo-half model-side">
+            <canvas id="photo-model" role="img"></canvas>
+            <div class="photo-caption"><span id="photo-scene"></span><span class="brief">復原</span></div>
+          </div>
+          <div class="photo-half real-side">
+            <img id="photo-real" draggable="false" alt="">
+            <div class="photo-caption"><span id="photo-date"></span><span class="brief">實拍</span></div>
+          </div>
+          <div id="photo-divider" aria-hidden="true"><i data-icon="drag"></i></div>
+          <input type="range" min="0" max="100" value="50" id="photo-split" aria-label="拖動分界，向右增加實拍範圍">
+        </div>
+        <span id="photo-status" role="status"></span>
+      </section>
+      <section class="photo-panel" aria-label="對照設定與照片資料">
+        <div class="photo-settings">
+          <div class="photo-switch" role="group" aria-label="顯示方式">
+            <button data-layout="split">滑動</button><button data-layout="both">並排</button>
+            <button data-layout="real">實拍</button><button data-layout="model">復原</button>
+          </div>
+          <div class="photo-switch" role="group" aria-label="復原鏡頭">
+            <button data-lens="park">現代賞櫻</button><button data-lens="spring">舊城滿開</button><button data-lens="period">幕末推定</button>
+            <button data-lens="here" title="使用開啟對照前的鏡頭，依實拍比例裁切">我的視角</button>
+          </div>
+        </div>
+        <div class="photo-notes">
+          <div class="photo-context"><i data-icon="pin"></i><span id="photo-position"></span><span id="photo-match"></span></div>
+          <p id="photo-note"></p>
+          <div class="photo-credit">
+            <a id="photo-credit" rel="noopener noreferrer" target="_blank"><span id="photo-author"></span><i data-icon="link"></i></a>
+            <a id="photo-license" rel="noopener noreferrer" target="_blank"></a>
+            <p id="photo-record"></p>
+          </div>
+        </div>
+        <figure id="photo-orientation">
+          <canvas width="588" height="248" id="photo-plan" aria-label="模型中取景的位置和方向，北方朝上"></canvas>
+          <figcaption><span id="photo-bearing"></span><span id="photo-range"></span></figcaption>
+        </figure>
+        <div class="photo-foot">
+          <button id="photo-go" class="dark"><span></span><i data-icon="arrow"></i></button>
+          <button id="photo-return" class="outline">返回探索</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="dismiss" data-icon="close" title="關閉解說"></button>
+    <div class="sheet">
+      <div class="eyebrow" id="learn-site">高遠城　／　史料解說</div>
+      <h2 id="info-title"></h2>
+      <p class="intro" id="story"></p>
+      <div id="facts"></div>
+      <div id="source-links"></div>
+      <details>
+        <summary>高遠城的天守與櫻花</summary>
+        <p>高遠城沒有天守。江戶時期的本丸有御殿和二層櫓。在舊城滿開與幕末推定兩景，可以登上本丸西北、西南與東南的角櫓。至於報時太鼓，沿東口搦手門內側的木階上去就能找到。</p>
+        <p>城中建物在 1873 年 7 月前已拆除。1875 年決定開闢公園，1876 年 7 月從櫻之馬場移植櫻樹。現代賞櫻呈現 2026 年春天的城址公園。舊城滿開把城郭、今日櫻林和祭典放在同一幅風景裡。幕末版保留較早期的庭園和馬場意象。三景的植栽位置均為推定。</p>
+        <a href="https://www.inacity.jp/kankojoho/sakura_meisho/takatojoshi_sakura/kankopamphlet.html" target="_blank" rel="noopener noreferrer">伊那市・高遠城址公園指南</a>
+      </details>
+      <details>
+        <summary>復原範圍與圖資</summary>
+        <p>可探索本丸、二之丸、三之丸，以及南、笹、法幢院、勘助曲輪。模型一單位為一公尺，依伊那市指定範圍圖估得台地東西約 323 公尺，南北約 394 公尺。建物、階梯、家具與花季攤位依史料、照片和通行需求推定。現代賞櫻可入高遠閣及進德館前庭。太鼓櫓、校舍與神社供外觀參觀，笹曲輪可從空中看地形。舊城滿開與幕末推定可以進入三之丸的兩座家老宅與子息御殿。舊城滿開另可在太鼓櫓登梯。</p>
+        <p>遠山以<a href="https://maps.gsi.go.jp/development/ichiran.html#dem" target="_blank" rel="noopener noreferrer">日本國土地理院標高瓦片</a>加工繪製。當代園外街廓參照<a href="https://github.com/gsi-cyberjapan/optimal_bvmap" target="_blank" rel="noopener noreferrer">国土地理院最適化ベクトルタイル</a>的道路及建物輪廓加工，山林、屋頂與立面為示意。材質及天空來自 <a href="https://polyhaven.com/license" target="_blank" rel="noopener noreferrer">Poly Haven</a>。花枝、樹葉紋理與掛軸畫芯使用生成圖像。</p>
+      </details>
+      <div class="paper-actions"><button id="info-map" class="outline"><i data-icon="map"></i>查看地圖</button><button id="back" class="dark">回到場景</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="map" aria-labelledby="map-title">
+    <button class="dismiss" data-icon="close" title="關閉城郭圖"></button>
+    <div class="sheet">
+      <div class="map-top">
+        <h2 id="map-title">高遠城郭圖</h2>
+        <select id="scope" aria-label="切換全城、曲輪或室內平面圖"></select>
+        <button id="whole">全城</button>
+        <div id="floor"><button>一樓</button><button>二樓</button></div>
+      </div>
+      <div class="spread">
+        <div class="atlas">
+          <canvas id="chart" aria-label="北向上的七曲輪定位圖，虛線為步行路線"></canvas>
+          <div id="map-pins"></div>
+          <i id="map-spot" aria-hidden="true"></i>
+        </div>
+        <div class="map-copy">
+          <div class="you"><span></span>現在<strong id="where"></strong></div>
+          <div id="points" aria-label="選擇目的地"></div>
+          <div class="detail">
+            <div class="dest-top"><span id="selected-area"></span><button id="map-photos" title="現地對照" aria-label="現地對照" aria-controls="compare" aria-haspopup="dialog" hidden><i data-icon="camera"></i><span>看實拍</span></button><span id="meters"></span></div>
+            <div class="dest-line"><b id="map-number"></b><h3 id="selected-title"></h3><button id="floor-plan"><i data-icon="house"></i>室內圖</button></div>
+            <p id="destination"></p>
+            <div class="paper-actions">
+              <button id="visit" class="outline"><i data-icon="route"></i>步行前往</button>
+              <button id="jump" class="dark">直接抵達<i data-icon="arrow"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="map-note">相機圖示代表附近有實拍可對照。虛線為步行路線，距離依模型估算。</p>
+    </div>
+  </dialog>
+
+  <dialog id="itineraries" aria-labelledby="route-title">
+    <button class="dismiss" data-icon="close" title="關閉導覽選單"></button>
+    <div class="sheet">
+      <div class="eyebrow" id="route-season">高遠城　／　舊城滿開</div>
+      <h2 id="route-title">漫遊導覽</h2>
+      <button id="resume" hidden><i data-icon="route"></i>接續導覽<span></span><i data-icon="arrow"></i></button>
+      <div class="routes">
+        <div id="tours" aria-label="選擇導覽路線"></div>
+        <div class="walk-plan">
+          <canvas width="1080" height="1080" id="walk-plan" role="img" aria-label="導覽步行路線"></canvas>
+          <span id="trace-label"></span>
+        </div>
+      </div>
+      <div class="origin">
+        <label for="stages">起站</label>
+        <select id="stages"></select>
+        <span id="walk-distance" aria-live="polite"></span>
+        <button id="trace-toggle" class="outline" aria-pressed="false">路線圖</button>
+      </div>
+      <p class="tips">選好起站後自動步行。移動或轉頭可自由探索，再從這裡接續導覽。</p>
+      <div class="paper-actions">
+        <button id="tour-map" class="outline"><i data-icon="map"></i><span class="atlas-name">城郭圖</span></button>
+        <button class="dark" id="depart"><span>從首站出發</span><i data-icon="arrow"></i></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="options" aria-labelledby="options-title">
+    <button class="dismiss" data-icon="close" title="關閉設定"></button>
+    <div class="sheet">
+      <div class="eyebrow">ChronoVista</div>
+      <h2 id="options-title">操作與設定</h2>
+      <div class="pref"><label for="quality">畫面品質</label>
+        <select id="quality"><option value="high">細緻</option><option value="balanced">標準</option><option value="low">流暢</option></select></div>
+      <div class="pref"><label for="sensitivity">視角靈敏度</label><input type="range" min="3" max="24" value="10" id="sensitivity"></div>
+      <div class="pref"><label for="reduce">減少晃動與飄落</label><input type="checkbox" id="reduce"></div>
+      <div class="pref"><label for="sound">環境音與腳步聲</label><input type="checkbox" id="sound"></div>
+      <h3>自由探索</h3>
+      <div class="control-grid">
+        <span>移動</span><kbd>W A S D</kbd><span>快走</span><kbd>Shift</kbd>
+        <span>環顧</span><kbd>方向鍵</kbd><span>蹲下或起身</span><kbd>C</kbd>
+        <span id="act-tip">開門或登梯</span><kbd>E</kbd><span>導覽或暫停</span><kbd>G</kbd>
+        <span>地圖</span><kbd>M</kbd><span>史料解說</span><kbd>F</kbd>
+        <span>全城鳥瞰</span><kbd>B</kbd><span>拉近視角</span><kbd>Z</kbd>
+        <span>現地對照</span><kbd>P</kbd><span id="drum-tip">敲鼓</span><kbd id="drum-key">R</kbd>
+        <span>隱藏或顯示</span><kbd>H</kbd><span>解除或關閉</span><kbd>Esc</kbd>
+      </div>
+      <p class="tips">鳥瞰時拖曳旋轉、右鍵或雙指平移，點地名入城。步行時拖曳畫面環顧，點一下鎖定滑鼠，按 Esc 解除。按 Z 拉近或還原，也可用滾輪或雙指縮放。在觸控螢幕使用左下搖桿移動，滑動畫面轉頭。按 P 查看附近的實拍相片，拖曳分界線比較。靠近物件時，點擊提示即可互動。現代賞櫻可登高遠閣二樓，沿本丸木欄走到太鼓櫓外。舊城滿開可爬上櫓內的梯子，轉向鼓面後按 R 試聽。移動或轉頭會接手導覽。</p>
+      <div class="paper-actions"><button id="reset" class="outline"><i data-icon="reset"></i><span id="restart">回搦手門</span></button><button id="return" class="dark">繼續探索</button></div>
+    </div>
+  </dialog>
+  <div id="loading" role="status">
+    <img src="/takato-castle-park/sakura.svg" alt="" width="52" height="52">
+    <div>ChronoVista</div>
+    <div class="load-line"><i id="fill"></i></div>
+    <span id="status">正在準備高遠城</span>
+    <button id="retry" class="ivory" hidden>重新載入</button>
+  </div>
+</body>
+</html>
