@@ -9,11 +9,12 @@
   <link rel="icon" type="image/svg+xml" href="/takato-castle-park/sakura.svg">
   <link rel="preload" href="/takato-castle-park/fonts/NotoSerifTC.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/takato-castle-park/fonts/NotoSansTC.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/takato-castle-park/assets/index-D1cwvdDn.js"></script>
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-CKJnC4Tc.js">
+  <script type="module" crossorigin src="/takato-castle-park/assets/index-BU__6SmI.js"></script>
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-Cz7wAn6f.js">
   <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-core-DntK_zht.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-BFAITIoX.js">
   <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-webgl-u9GXx29k.js">
-  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-_QucJ4Z7.css">
+  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-B7vSoCq-.css">
 </head>
 <body>
   <main id="app" class="aerial">
@@ -171,6 +172,24 @@
       <div class="eyebrow" id="learn-site">高遠城　／　史料解說</div>
       <h2 id="info-title"></h2>
       <p class="intro" id="story"></p>
+      <section id="stone-text" hidden aria-label="碑文判讀"></section>
+      <div id="stele-photos" hidden></div>
+      <div id="field-links" hidden></div>
+      <section id="stele" hidden aria-label="園中讀碑">
+        <h3 id="stele-question"></h3>
+        <p id="stele-reading"></p>
+        <div id="stele-angles">
+          <button id="stele-view" hidden><i data-icon="eye"></i><span></span></button>
+          <button id="stele-face" hidden><i data-icon="eye"></i><span></span></button>
+          <button id="stele-second" hidden><i data-icon="eye"></i><span></span></button>
+        </div>
+        <nav id="stele-nav" aria-label="三碑散步"></nav>
+        <div id="stele-stops">
+          <label for="stele-stop">園中讀碑</label>
+          <select id="stele-stop"></select>
+          <button id="stele-go" title="直接移往所選地點">前往<i data-icon="arrow"></i></button>
+        </div>
+      </section>
       <div id="facts"></div>
       <div id="source-links"></div>
       <details>
@@ -268,7 +287,7 @@
         <span>現地對照</span><kbd>P</kbd><span id="drum-tip">敲鼓</span><kbd id="drum-key">R</kbd>
         <span>隱藏或顯示</span><kbd>H</kbd><span>解除或關閉</span><kbd>Esc</kbd>
       </div>
-      <p class="tips">鳥瞰時拖曳旋轉、右鍵或雙指平移，點地名入城。步行時拖曳畫面環顧，點一下鎖定滑鼠，按 Esc 解除。按 Z 拉近或還原，也可用滾輪或雙指縮放。在觸控螢幕使用左下搖桿移動，滑動畫面轉頭。按 P 查看附近的實拍相片，拖曳分界線比較。靠近物件時，點擊提示即可互動。現代賞櫻可登高遠閣二樓，沿本丸木欄走到太鼓櫓外。舊城滿開可爬上櫓內的梯子，轉向鼓面後按 R 試聽。移動或轉頭會接手導覽。</p>
+      <p class="tips">鳥瞰時拖曳旋轉、右鍵或雙指平移，點地名入城。步行時拖曳畫面環顧，點一下鎖定滑鼠，按 Esc 解除。按 Z 拉近或還原，也可用滾輪或雙指縮放。在觸控螢幕使用左下搖桿移動，滑動畫面轉頭。按 P 查看附近的實拍相片，拖曳分界線比較。靠近物件時，點擊提示即可互動。在現代賞櫻面向碑或告示按 E，從解說卡可選讀其他碑石、看實拍或比對自己的照片。也可登高遠閣二樓，沿本丸木欄走到太鼓櫓外。舊城滿開可爬上櫓內的梯子，轉向鼓面後按 R 試聽。移動或轉頭會接手導覽。</p>
       <div class="paper-actions"><button id="reset" class="outline"><i data-icon="reset"></i><span id="restart">回搦手門</span></button><button id="return" class="dark">繼續探索</button></div>
     </div>
   </dialog>
