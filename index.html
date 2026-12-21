@@ -9,12 +9,14 @@
   <link rel="icon" type="image/svg+xml" href="/takato-castle-park/sakura.svg">
   <link rel="preload" href="/takato-castle-park/fonts/NotoSerifTC.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/takato-castle-park/fonts/NotoSansTC.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/takato-castle-park/assets/index-BU__6SmI.js"></script>
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-Cz7wAn6f.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-core-DntK_zht.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-BFAITIoX.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-webgl-u9GXx29k.js">
-  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-B7vSoCq-.css">
+  <script type="module" crossorigin src="/takato-castle-park/assets/index-Gk6XKxEx.js"></script>
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-DsLsOp7s.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-core-CfeC6Ith.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-Ci7-X9lu.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-webgl-rwDkIWyX.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/oun-Ch6An5oI.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/pavilion-B8x7iThE.js">
+  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-D-p06VUk.css">
 </head>
 <body>
   <main id="app" class="aerial">
@@ -123,11 +125,18 @@
         <div id="photo-pair">
           <div class="photo-half model-side">
             <canvas id="photo-model" role="img"></canvas>
-            <div class="photo-caption"><span id="photo-scene"></span><span class="brief">復原</span></div>
+            <div class="photo-caption"><span id="photo-scene"></span><span class="brief" id="photo-short">復原</span></div>
+            <button class="photo-enlarge" data-feature="model" title="放大新版" data-icon="expand"></button>
+          </div>
+          <div class="photo-half before-side">
+            <img id="photo-before" draggable="false" alt="">
+            <div class="photo-caption"><span id="photo-original">舊版</span><span class="brief">舊版</span></div>
+            <button class="photo-enlarge" data-feature="before" title="放大舊版" data-icon="expand"></button>
           </div>
           <div class="photo-half real-side">
             <img id="photo-real" draggable="false" alt="">
             <div class="photo-caption"><span id="photo-date"></span><span class="brief">實拍</span></div>
+            <button class="photo-enlarge" data-feature="real" title="放大實拍" data-icon="expand"></button>
           </div>
           <div id="photo-divider" aria-hidden="true"><i data-icon="drag"></i></div>
           <input type="range" min="0" max="100" value="50" id="photo-split" aria-label="拖動分界，向右增加實拍範圍">
@@ -136,7 +145,7 @@
       </section>
       <section class="photo-panel" aria-label="對照設定與照片資料">
         <div class="photo-settings">
-          <div class="photo-switch" role="group" aria-label="顯示方式">
+          <div id="photo-layout" class="photo-switch" role="group" aria-label="顯示方式">
             <button data-layout="split">滑動</button><button data-layout="both">並排</button>
             <button data-layout="real">實拍</button><button data-layout="model">復原</button>
           </div>
@@ -144,6 +153,14 @@
             <button data-lens="park">現代賞櫻</button><button data-lens="spring">舊城滿開</button><button data-lens="period">幕末推定</button>
             <button data-lens="here" title="使用開啟對照前的鏡頭，依實拍比例裁切">我的視角</button>
           </div>
+          <div id="photo-edition" role="group" aria-label="現代園區版本對照" hidden>
+            <button data-layout="versions">新舊滑動</button>
+            <button data-layout="trio">三方對照</button>
+            <button id="photo-current" hidden>只看新版</button>
+            <button id="photo-add" hidden>加入實拍</button>
+            <button id="photo-blossoms" title="前往櫻雲橋欄邊，放大看花">欄邊賞花</button>
+          </div>
+          <p id="photo-edition-hint" role="status" hidden></p>
         </div>
         <div class="photo-notes">
           <div class="photo-context"><i data-icon="pin"></i><span id="photo-position"></span><span id="photo-match"></span></div>
