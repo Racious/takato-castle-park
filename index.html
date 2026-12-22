@@ -9,14 +9,14 @@
   <link rel="icon" type="image/svg+xml" href="/takato-castle-park/sakura.svg">
   <link rel="preload" href="/takato-castle-park/fonts/NotoSerifTC.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/takato-castle-park/fonts/NotoSansTC.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/takato-castle-park/assets/index-CmVXcnvl.js"></script>
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-RHfbqm7K.js">
+  <script type="module" crossorigin src="/takato-castle-park/assets/index-CldBSh-i.js"></script>
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-D5q1XrTK.js">
   <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-core-CfeC6Ith.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-BF8mvbgf.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-pJQ0MeZ_.js">
   <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-webgl-rwDkIWyX.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/oun-DplGkqqt.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/pavilion-BrMXqowE.js">
-  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-D-p06VUk.css">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/oun-BTfE-Ft6.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/pavilion-qZpkN5Xt.js">
+  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-DPVt9kgk.css">
 </head>
 <body>
   <main id="app" class="aerial">
@@ -104,6 +104,30 @@
       <button id="hide" class="glass round" data-icon="eye" title="隱藏介面"></button>
     </div>
     <button id="restore" class="round glass" data-icon="eye" title="顯示介面" hidden></button>
+    <aside id="studio" class="hud glass" aria-labelledby="studio-title" hidden>
+      <div class="studio-top">
+        <h2 id="studio-title">鏡池光影</h2>
+        <select id="studio-light" aria-label="選擇日照預設">
+          <option value="day">春日晴光</option>
+          <option value="shafts">林間斜光</option>
+          <option value="glint">橋上波光</option>
+          <option value="custom" disabled>自訂光線</option>
+        </select>
+        <button id="studio-reset" title="還原所有光影參數" data-icon="reset"></button>
+        <button id="studio-hide" title="隱藏介面" data-icon="eye"></button>
+        <button id="studio-fold" title="收合調校" aria-expanded="true" aria-controls="studio-pane" data-icon="down"></button>
+        <button id="studio-close" title="關閉光影調校" data-icon="close"></button>
+      </div>
+      <div class="studio-views" role="group" aria-label="切換觀景位置">
+        <button data-vista="basin">堀底</button>
+        <button data-vista="water">近水</button>
+        <button data-vista="bridge-top">橋上</button>
+        <button data-vista="pond-steps">石階</button>
+        <button data-vista="cloud">橋頭</button>
+      </div>
+      <div id="studio-pane"></div>
+      <p id="studio-hint" role="status"></p>
+    </aside>
   </main>
 
   <dialog id="compare" aria-labelledby="photo-name">
@@ -291,6 +315,8 @@
       <h2 id="options-title">操作與設定</h2>
       <div class="pref"><label for="quality">畫面品質</label>
         <select id="quality"><option value="high">細緻</option><option value="balanced">標準</option><option value="low">流暢</option></select></div>
+      <div class="pref" id="studio-pref" hidden><span>鏡池光影調校</span>
+        <button id="tune" aria-controls="studio" aria-expanded="false"><span id="tune-label">開啟面板</span><kbd>V</kbd></button></div>
       <div class="pref"><label for="sensitivity">視角靈敏度</label><input type="range" min="3" max="24" value="10" id="sensitivity"></div>
       <div class="pref"><label for="reduce">減少晃動與飄落</label><input type="checkbox" id="reduce"></div>
       <div class="pref"><label for="sound">環境音與腳步聲</label><input type="checkbox" id="sound"></div>
