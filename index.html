@@ -9,14 +9,14 @@
   <link rel="icon" type="image/svg+xml" href="/takato-castle-park/sakura.svg">
   <link rel="preload" href="/takato-castle-park/fonts/NotoSerifTC.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/takato-castle-park/fonts/NotoSansTC.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/takato-castle-park/assets/index-DghPAgCv.js"></script>
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-DVX11SyY.js">
+  <script type="module" crossorigin src="/takato-castle-park/assets/index-C5hnpmsY.js"></script>
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/survey-pjwdBzg8.js">
   <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-core-pTF_FL0P.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-Bhk1f0Ou.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/guide-SCur1W9V.js">
   <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/three-webgl-sPJDTwd4.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/oun-DEekytkG.js">
-  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/pavilion-C2AnCwxM.js">
-  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-DPVt9kgk.css">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/oun-D8XtkwCw.js">
+  <link rel="modulepreload" crossorigin href="/takato-castle-park/assets/pavilion-BXLY6pcG.js">
+  <link rel="stylesheet" crossorigin href="/takato-castle-park/assets/index-EGrjbPUj.css">
 </head>
 <body>
   <main id="app" class="aerial">
@@ -54,11 +54,12 @@
       <div class="location"><i data-icon="pin"></i><span id="place-name">七曲輪全景</span>
         <button id="photos" class="glass" aria-haspopup="dialog" aria-controls="compare" title="現地對照"><i data-icon="camera"></i><span>現地對照</span><kbd>P</kbd></button>
       </div>
+      <p id="court-direction" hidden></p>
       <div class="place-controls">
         <button id="enter" class="ivory"><i data-icon="boot"></i><span>從櫻雲橋出發</span><i data-icon="arrow"></i></button>
         <button id="tour" class="glass"><i data-icon="route"></i>漫遊導覽</button>
         <button id="atlas-open" class="glass"><i data-icon="map"></i><span class="atlas-name">城郭圖</span></button>
-        <button id="learn" class="glass"><i data-icon="book"></i>史料解說<kbd>F</kbd></button>
+        <button id="learn" class="glass"><i data-icon="book"></i><span id="learn-label">史料解說</span><kbd>F</kbd></button>
       </div>
     </section>
     <section id="sky-tools" class="hud" aria-label="鳥瞰操作">
@@ -213,6 +214,10 @@
       <div class="eyebrow" id="learn-site">高遠城　／　史料解說</div>
       <h2 id="info-title"></h2>
       <p class="intro" id="story"></p>
+      <nav id="palace-routes" aria-label="帶路到入殿處" hidden>
+        <button id="to-front" class="dark"><i data-icon="route"></i>帶路到御玄關</button>
+        <button id="to-service" class="outline"><i data-icon="route"></i>帶路到中之口</button>
+      </nav>
       <section id="stone-text" hidden aria-label="碑文判讀"></section>
       <div id="stele-photos" hidden></div>
       <div id="field-links" hidden></div>
